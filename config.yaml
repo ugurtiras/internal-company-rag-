@@ -1,0 +1,50 @@
+# All tunable values live here, not in code.
+# Every value can be overridden by an environment variable (see .env.example).
+
+app:
+  log_level: INFO
+  data_dir: data
+
+ingestion:
+  # Directory scanned by the indexer. Invalid documents are reported, never indexed.
+  raw_dir: data/raw
+
+chunking:
+  # heading: split on markdown headings, never merge across sections (default)
+  # fixed:   sliding word windows over the whole document
+  strategy: heading
+  max_words: 180
+  overlap_words: 30
+  min_words: 25
+
+embeddings:
+  # sentence_transformers: local multilingual model, needs sentence-transformers installed
+  # hashing:               dependency-free deterministic baseline, used by tests
+  provider: sentence_transformers
+  model: intfloat/multilingual-e5-base
+  batch_size: 32
+  device: cpu
+  # Only used by the hashing provider.
+  dimension: 512
+
+vectordb:
+  # qdrant: local embedded Qdrant (data/index/qdrant)
+  # memory: in-process store, no persistence, used by tests
+  provider: qdrant
+  path: data/index/qdrant
+  collection_prefix: company_docs
+  distance: cosine
+
+retrieval:
+  top_k: 5
+  # Hits below this similarity score are dropped. 0.0 keeps everything.
+  score_threshold: 0.0
+
+llm:
+  provider: ollama
+  base_url: http://localhost:11434
+  model: llama3.1:8b
+  temperature: 0.1
+  timeout_s: 120
+  # Maximum number of characters of retrieved context sent to the model.
+  max_context_chars: 6000
