@@ -1,1 +1,15 @@
-# Runtime dependencies are added from M1 onwards
+# Runtime dependencies (M1: chunking + embeddings + Qdrant + retrieval + LLM).
+# The pipeline's pure-Python layers (chunking, access control, memory store,
+# hashing embedder) have no third-party dependency beyond PyYAML.
+PyYAML==6.0.3
+httpx==0.28.1
+
+# Vector store. Local/embedded mode, no server required.
+qdrant-client>=1.12,<2
+
+# Local multilingual embeddings (pulls torch; CPU wheel is enough).
+sentence-transformers>=3,<6
+
+# Web UI and JSON API.
+fastapi>=0.115,<1
+uvicorn>=0.30,<1

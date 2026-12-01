@@ -19,10 +19,10 @@ class LoadReport:
     unsupported: list[str] = field(default_factory=list)
 
 
-def load_directory(directory: Path) -> LoadReport:
+def load_directory(directory: Path | str) -> LoadReport:
     """Load all supported files. Invalid files are skipped and reported, never indexed."""
     report = LoadReport()
-    for path in sorted(directory.rglob("*")):
+    for path in sorted(Path(directory).rglob("*")):
         if not path.is_file() or path.name.startswith("."):
             continue
         reader = READERS.get(path.suffix.lower())
