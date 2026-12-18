@@ -28,10 +28,10 @@ embeddings:
   dimension: 512
 
 vectordb:
-  # qdrant: local embedded Qdrant (data/index/qdrant)
+  # qdrant: Qdrant server reached over HTTP at vectordb.url
   # memory: in-process store, no persistence, used by tests
   provider: qdrant
-  path: data/index/qdrant
+  url: http://localhost:6333
   collection_prefix: company_docs
   distance: cosine
 

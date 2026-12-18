@@ -12,7 +12,7 @@ def create_store(config: Config) -> VectorStore:
     if cfg.provider == "memory":
         return MemoryVectorStore()
     if cfg.provider == "qdrant":
-        return QdrantVectorStore(path=cfg.path, collection=name, distance=cfg.distance)
+        return QdrantVectorStore(url=cfg.url, collection=name, distance=cfg.distance)
     raise ValueError(f"unknown vectordb provider: {cfg.provider}")
 
 

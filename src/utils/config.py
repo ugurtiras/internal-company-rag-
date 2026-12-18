@@ -46,7 +46,7 @@ class EmbeddingsConfig:
 @dataclass(frozen=True)
 class VectorDbConfig:
     provider: str = "qdrant"
-    path: str = "data/index/qdrant"
+    url: str = "http://localhost:6333"
     collection_prefix: str = "company_docs"
     distance: str = "cosine"
 
@@ -85,7 +85,7 @@ ENV_OVERRIDES: tuple[tuple[str, str, str], ...] = (
     ("RAG_EMBEDDING_MODEL", "embeddings", "model"),
     ("RAG_EMBEDDING_PROVIDER", "embeddings", "provider"),
     ("RAG_VECTORDB_PROVIDER", "vectordb", "provider"),
-    ("RAG_QDRANT_PATH", "vectordb", "path"),
+    ("RAG_QDRANT_URL", "vectordb", "url"),
     ("RAG_LLM_BASE_URL", "llm", "base_url"),
     ("RAG_LLM_MODEL", "llm", "model"),
 )

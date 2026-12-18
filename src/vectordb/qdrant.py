@@ -1,8 +1,7 @@
-"""Qdrant backend, run in embedded/local mode (no server needed for the demo)."""
+"""Qdrant backend that connects to a Qdrant server over HTTP."""
 
 import uuid
 from collections.abc import Sequence
-from pathlib import Path
 
 from src.vectordb.base import ACCESS_LABEL, SearchHit, VectorPoint, VectorStore
 
@@ -12,10 +11,10 @@ _DISTANCES = {"cosine": "COSINE", "dot": "DOT", "euclid": "EUCLID"}
 
 
 class QdrantVectorStore(VectorStore):
-    def __init__(self, path: str | Path, collection: str, distance: str = "cosine") -> None:
+    def __init__(self, url: str, collection: str, distance: str = "cosine") -> None:
         if distance not in _DISTANCES:
             raise ValueError(f"unsupported distance: {distance}")
-        self.path = Path(path)
+        self.url = url
         self.collection = collection
         self.distance = distance
         self._client = None
@@ -29,8 +28,7 @@ class QdrantVectorStore(VectorStore):
                     "qdrant-client is not installed. Run 'pip install -r requirements.txt' "
                     "or set vectordb.provider: memory in config.yaml."
                 ) from exc
-            self.path.mkdir(parents=True, exist_ok=True)
-            self._client = QdrantClient(path=str(self.path))
+            self._client = QdrantClient(url=self.url)
         return self._client
 
     def recreate(self, dimension: int) -> None:
