@@ -18,6 +18,14 @@ chroma/
 *.faiss
 *.sqlite3
 
+# Local Claude Code instructions and settings
+CLAUDE.md
+.claude/
+
+# Private project documents (not part of the codebase)
+bitirme/
+proje-raporu/
+
 .vscode/
 .idea/
 .DS_Store
