@@ -88,9 +88,23 @@ Unknown scopes raise an error instead of falling back to "see everything".
 | `src/utils/` | Config loading and shared helpers |
 | `tests/` | Unit and integration tests |
 | `data/raw/` | Synthetic documents (versioned) |
-| `eval/` | Golden set and evaluation scripts (M3) |
-| `docs/` | Experiments log and ADRs |
+| `src/evaluation/` | Ground truth loading/validation and retrieval metrics |
+| `eval/` | Ground truth set (`ground_truth.jsonl`), retrieval and LLM experiments |
+| `docs/` | Architecture, experiments log and ADRs |
 | `config.yaml` | All tunable settings |
+
+## Evaluation
+
+`eval/ground_truth.jsonl` holds 178 questions (factual, multi-document, unanswerable and
+access-denied), each with the asker's department and the relevant documents.
+
+```bash
+python eval/retrieval_experiments.py   # chunking x embedding x method grid
+python eval/benchmark_models.py        # compare Ollama models on identical context
+```
+
+Results go to `eval/results/`; the findings are summarised in `docs/experiments.md`.
+See `docs/architecture.md` for the system design.
 
 ## Configuration
 
